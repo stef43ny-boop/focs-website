@@ -171,12 +171,12 @@
     </nav>
 
     <div id="mobileMenu" class="mobile-menu">
-        <a href="#home">Inicio</a>
-        <a href="#about">Sobre FOCS</a>
-        <a href="#services">Servicios</a>
-        <a href="#clients">Clientes / Proyectos</a>
-        <a href="#contact">Contacto</a>
-        <a href="#" onclick="toggleLanguage(); return false;" style="color: var(--blue-accent); font-weight: bold;" id="mobileLangLabel">Cambiar a EN</a>
+        <a href="#home" onclick="toggleMenu()">Inicio</a>
+        <a href="#about" onclick="toggleMenu()">Sobre FOCS</a>
+        <a href="#services" onclick="toggleMenu()">Servicios</a>
+        <a href="#clients" onclick="toggleMenu()">Clientes / Proyectos</a>
+        <a href="#contact" onclick="toggleMenu()">Contacto</a>
+        <a href="#" onclick="toggleLanguage(); toggleMenu(); return false;" style="color: var(--blue-accent); font-weight: bold;" id="mobileLangLabel">Cambiar a EN</a>
     </div>
 </header>
 
@@ -222,7 +222,7 @@
 
 <section id="contact" class="reveal">
     <h2 class="section-title" id="contactTitle">Contacto</h2>
-    <p>¿Listo para trabajar con nosotros? Contáctanos para discutir tu próximo proyecto.</p>
+    <p id="contactDesc">¿Listo para trabajar con nosotros? Contáctanos para discutir tu próximo proyecto.</p>
 </section>
 
 <footer>
@@ -249,6 +249,7 @@ const translations = {
         ],
         clientsTitle: "Clientes / Proyectos",
         contactTitle: "Contacto",
+        contactDesc: "¿Listo para trabajar con nosotros? Contáctanos para discutir tu próximo proyecto.",
         langBtn: "ES / EN"
     },
     en: {
@@ -268,6 +269,7 @@ const translations = {
         ],
         clientsTitle: "Clients / Projects",
         contactTitle: "Contact",
+        contactDesc: "Ready to work with us? Contact us to discuss your next project.",
         langBtn: "EN / ES"
     }
 };
@@ -280,7 +282,7 @@ function toggleLanguage() {
 
     const navLinks = document.querySelectorAll("nav a, .mobile-menu a:not(:last-child)");
     navLinks.forEach((link, index) => {
-        link.innerText = lang.nav[index % 5]; // Ajustado a 5 items ahora
+        link.innerText = lang.nav[index % 5];
     });
 
     document.getElementById("heroTitle").innerText = lang.heroTitle;
@@ -297,6 +299,7 @@ function toggleLanguage() {
 
     document.getElementById("clientsTitle").innerText = lang.clientsTitle;
     document.getElementById("contactTitle").innerText = lang.contactTitle;
+    document.getElementById("contactDesc").innerText = lang.contactDesc;
 
     document.getElementById("langBtn").innerText = lang.langBtn;
     document.getElementById("mobileLangLabel").innerText = lang.mobileLang;
@@ -323,6 +326,10 @@ document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 window.addEventListener("load", () => {
     document.querySelector(".hero").classList.add("visible");
 });
+</script>
+
+</body>
+</html>
 </script>
 
 </body>
