@@ -27,7 +27,7 @@
             --text-muted: #525E6C;
         }
 
-- {
+        * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -139,7 +139,7 @@
             user-select: none;
         }
 
-       .lang-btn:hover {
+        .lang-btn:hover {
             background: var(--white);
             color: #0F1216;
             border-color: var(--white);
@@ -172,7 +172,7 @@
             transform: rotate(-45deg) translate(5px, -5px);
         }
 
-   .mobile-menu {
+        .mobile-menu {
             display: block;
             max-height: 0;
             overflow: hidden;
@@ -196,16 +196,6 @@
             font-size: 15px;
         }
 
-        .mobile-menu a {
-            display: block;
-            padding: 16px 32px;
-            border-top: 1px solid var(--bg-cool);
-            color: var(--navy);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 15px;
-        }
-
         .mobile-menu.active {
             max-height: 450px;
             opacity: 1;
@@ -214,7 +204,7 @@
         /* HERO */
         .hero {
             position: relative;
-            padding: 190px 64px 140px;
+            padding: 190px 64px 210px;
             background:
                 linear-gradient(105deg, rgba(20, 45, 73, 0.94) 0%, rgba(20, 45, 73, 0.80) 55%, rgba(20, 45, 73, 0.65) 100%),
                 url('images/aerocondensador.jpg') center/cover no-repeat;
@@ -234,7 +224,6 @@
             transform: translateY(0);
         }
 
-        /* Detalle geométrico inspirado en los arcos del isotipo */
         .hero::after {
             content: "";
             position: absolute;
@@ -324,6 +313,24 @@
 
         .cta-btn:hover span.arrow {
             transform: translateX(4px);
+        }
+
+        /* TRANSICIÓN DIAGONAL HERO */
+        .hero-diagonal-transition {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 170px;
+            z-index: 3;
+            pointer-events: none;
+            line-height: 0;
+        }
+
+        .hero-diagonal-transition svg {
+            width: 100%;
+            height: 100%;
+            display: block;
         }
 
         /* SECCIONES GENERALES */
@@ -594,26 +601,6 @@
             font-size: 14px;
         }
 
-        /* TRANSICIÓN DIAGONAL HERO */
-        .hero {
-            padding-bottom: 200px;
-        }
-        .hero-diagonal-transition {
-            position: absolute;
-            bottom: -1px;
-            left: 0;
-            width: 100%;
-            height: 150px;
-            z-index: 3;
-            pointer-events: none;
-            line-height: 0;
-        }
-        .hero-diagonal-transition svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
         /* RESPONSIVE */
         @media (max-width: 992px) {
             .about-layout {
@@ -640,7 +627,7 @@
                 min-height: auto;
             }
             .hero-diagonal-transition {
-                height: 80px;
+                height: 90px;
             }
             .hero h1 {
                 font-size: 30px;
@@ -712,11 +699,11 @@
         </a>
     </div>
     <div class="hero-diagonal-transition">
-        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="0,160 1440,160 1440,105 900,160" fill="#FFFFFF" />
-            <polygon points="1440,86 1440,64 680,160 810,160" fill="#FFFFFF" />
-            <polygon points="1440,48 1440,29 480,160 600,160" fill="#FFFFFF" />
-            <polygon points="1440,16 1440,2 310,160 405,160" fill="#FFFFFF" />
+        <svg viewBox="0 0 1440 170" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="0,170 1440,170 1440,115 760,170" fill="#FFFFFF" />
+            <polygon points="1440,94 1440,62 490,170 675,170" fill="#FFFFFF" />
+            <polygon points="1440,42 1440,14 250,170 410,170" fill="#FFFFFF" />
+            <polygon points="1440,0 1320,0 70,170 185,170" fill="#FFFFFF" />
         </svg>
     </div>
 </section>
