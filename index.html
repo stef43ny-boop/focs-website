@@ -27,7 +27,7 @@
             --text-muted: #525E6C;
         }
 
-        * {
+- {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -594,6 +594,26 @@
             font-size: 14px;
         }
 
+        /* TRANSICIÓN DIAGONAL HERO */
+        .hero {
+            padding-bottom: 200px;
+        }
+        .hero-diagonal-transition {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            z-index: 3;
+            pointer-events: none;
+            line-height: 0;
+        }
+        .hero-diagonal-transition svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
         /* RESPONSIVE */
         @media (max-width: 992px) {
             .about-layout {
@@ -616,8 +636,11 @@
                 display: none;
             }
             .hero {
-                padding: 150px 24px 100px;
+                padding: 150px 24px 140px;
                 min-height: auto;
+            }
+            .hero-diagonal-transition {
+                height: 80px;
             }
             .hero h1 {
                 font-size: 30px;
@@ -687,6 +710,14 @@
             <span id="heroBtn">Iniciar Proyecto</span>
             <span class="arrow">&rarr;</span>
         </a>
+    </div>
+    <div class="hero-diagonal-transition">
+        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="0,160 1440,160 1440,105 900,160" fill="#FFFFFF" />
+            <polygon points="1440,86 1440,64 680,160 810,160" fill="#FFFFFF" />
+            <polygon points="1440,48 1440,29 480,160 600,160" fill="#FFFFFF" />
+            <polygon points="1440,16 1440,2 310,160 405,160" fill="#FFFFFF" />
+        </svg>
     </div>
 </section>
 
@@ -880,13 +911,6 @@ document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 window.addEventListener("load", () => {
     document.querySelector(".hero").classList.add("visible");
 });
-</script>
-
-</body>
-</html>
-
-</body>
-</html>
 </script>
 
 </body>
